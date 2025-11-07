@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>تحديث مركز العمليات للشرطة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="intro" class="intro">
+    <div class="intro-card">
+      <div class="intro-title">شرطة ريسبكت</div>
+      <div class="intro-sub">تحديث مركز العمليات للشرطة</div>
+    </div>
+  </div>
+
+  <main id="app" class="app" style="display:none;">
+    <header class="topbar"><div class="brand">تحديث مركز العمليات للشرطة</div></header>
+
+    <section class="container">
+      <div class="form">
+        <div class="row">
+          <label>اسم العمليات (الاسم + الكود)</label>
+          <div class="inline">
+            <input id="opsName" placeholder="اسم العمليات">
+            <input id="opsCode" placeholder="كود العمليات" class="small">
+          </div>
+        </div>
+
+        <div class="row">
+          <label>النائب مركز العمليات (الاسم + الكود)</label>
+          <div class="inline">
+            <input id="opsDeputy" placeholder="اسم النائب">
+            <input id="opsDeputyCode" placeholder="كود النائب" class="small">
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="groups">
+          <div class="group">
+            <h4>القيادات (كود)</h4>
+            <div id="leaders" class="pills"></div>
+            <div class="inline"><input id="leaderInput" placeholder="كود القيادة"><button id="addLeaderBtn" class="primary">أضف</button></div>
+          </div>
+
+          <div class="group">
+            <h4>الضباط (كود)</h4>
+            <div id="officers" class="pills"></div>
+            <div class="inline"><input id="officerInput" placeholder="كود الضابط"><button id="addOfficerBtn" class="primary">أضف</button></div>
+          </div>
+
+          <div class="group">
+            <h4>مسؤول الفترة (الاسم + الكود)</h4>
+            <div id="managers" class="pills"></div>
+            <div class="inline"><input id="managerName" placeholder="الاسم"><input id="managerCode" placeholder="الكود" class="small"><button id="addManagerBtn" class="primary">أضف</button></div>
+          </div>
+
+          <div class="group">
+            <h4>ضباط الصف (الاسم + الكود)</h4>
+            <div id="ncos" class="pills"></div>
+            <div class="inline"><input id="ncoName" placeholder="الاسم"><input id="ncoCode" placeholder="الكود" class="small"><button id="addNcoBtn" class="primary">أضف</button></div>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="controls"><button id="addUnitRow" class="primary">+ إضافة وحدة جديدة</button></div>
+        <div id="unitsList" class="units-list"></div>
+
+        <div class="times inline">
+          <button id="setStartBtn" class="muted">تسجيل وقت الاستلام</button>
+          <button id="setEndBtn" class="muted">تسجيل وقت التسليم</button>
+          <div class="timeText"><div id="startTimeText"></div><div id="endTimeText"></div></div>
+        </div>
+
+        <div class="result-wrap">
+          <label>النتيجة النهائية (تظهر دائماً بهذا الشكل)</label>
+          <div id="resultArea" class="result-area" contenteditable="true" spellcheck="false"></div>
+          <div class="actions">
+            <button id="copyBtn" class="primary">نسخ</button>
+            <button id="saveSnapshotBtn" class="muted">حفظ نسخة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h3>OCR - رفع / لصق صورة</h3>
+      <div class="ocr-panel">
+        <button id="uploadBtn" class="primary big">رفع صورة</button>
+        <div class="upload-instructions">📸 يفضل رفع/لصق صورة عالية الجودة. أحيانًا ستحتاج لتعديل النتائج يدويًا قبل الإرسال.</div>
+        <div id="uploadBox" class="upload-box" contenteditable="true" tabindex="0">اسحب صورة هنا أو الصقها (Ctrl+V)</div>
+        <input id="fileInput" type="file" accept="image/*" style="display:none;">
+        <div id="progressWrap" class="progress-wrap" style="display:none;"><div class="progress-bar"><div id="progressFill" style="width:0%"></div></div><div id="progressText"></div></div>
+        <div id="ocrError" class="ocr-error" style="display:none;"></div>
+        <label>النص المستخرج (قابل للتعديل)</label>
+        <textarea id="extractedText"></textarea>
+        <div class="ex-actions"><button id="pasteToResult" class="primary">نقل إلى النتيجة</button><button id="clearExtracted" class="muted">مسح</button></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top"><h3>تعديل الوحدة</h3><button id="modalClose" class="muted">✖</button></div>
+      <div class="modal-body">
+        <label>الكود</label><input id="modalCode">
+        <label>الحالة</label>
+        <select id="modalStatus"><option>في الخدمة</option><option>مشغول</option><option>مشغول - اختبار</option><option>مشغول - تدريب</option><option>مشغول حالة موجه 10</option></select>
+        <label>الموقع</label>
+        <select id="modalLocation"><option value="لا شي">لا شي</option><option>الشمال</option><option>الوسط</option><option>الشرق</option><option>الجنوب</option><option>ساندي</option><option>بوليتو</option></select>
+        <label>النوع</label>
+        <select id="modalType"><option value="لا شي">لا شي</option><option>سبيد يونت</option><option>دباب</option><option>الهلي</option></select>
+        <div id="modalSpeedWrap" style="display:none;">
+          <label>اختيار سبيد يونت</label>
+          <select id="modalSpeed"><option value="">— اختيار —</option><option>فايبكس</option><option>موتركس</option></select>
+        </div>
+        <div id="modalPartnersWrap" style="display:none;">
+          <label>شركاء (كود)</label>
+          <div class="inline"><input id="modalPartnerInput" placeholder="كود الشريك"><button id="addModalPartner" class="primary">+</button></div>
+          <div id="modalPartnersList" class="pills"></div>
+        </div>
+      </div>
+      <div class="modal-actions"><button id="modalSave" class="primary">حفظ</button><button id="modalCancel" class="muted">إلغاء</button></div>
+    </div>
+  </div>
+
+  <div id="toastWrap"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
